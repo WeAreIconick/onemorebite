@@ -2,13 +2,14 @@
 /**
  * Plugin Name:       One More Bite
  * Description:       Beautiful recipe cards that actually work. Add ingredients, instructions, prep times, and nutrition info with just a few clicks. Finally, a recipe plugin that doesn't leave a bad taste.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            WordPress Telex
+ * Author:      	  iconick
+ * Author URI:        https://iconick.io
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       one-more-bite-wp
+ * Text Domain:       one-more-bite
  *
  * @package OneMoreBite
  */
