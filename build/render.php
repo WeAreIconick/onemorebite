@@ -121,7 +121,7 @@ $has_footer = $has_dietary;
 ?>
 
 <script type="application/ld+json">
-<?php echo wp_json_encode( $structured_data, JSON_UNESCAPED_SLASHES ); ?>
+<?php echo wp_json_encode( $structured_data ); ?>
 </script>
 
 <div <?php echo get_block_wrapper_attributes(); ?>>
@@ -149,14 +149,14 @@ $has_footer = $has_dietary;
 		<div class="recipe-meta">
 			<?php if ( ! empty( $prep_time ) && intval( $prep_time ) > 0 ) : ?>
 				<div class="meta-item" data-prep-time="<?php echo esc_attr( $prep_time ); ?>">
-					<span class="meta-value"><?php echo omb_format_time( $prep_time ); ?></span>
+					<span class="meta-value"><?php echo esc_html( omb_format_time( $prep_time ) ); ?></span>
 					<span class="meta-label"><?php esc_html_e( 'Prep Time', 'one-more-bite-wp' ); ?></span>
 				</div>
 			<?php endif; ?>
 			
 			<?php if ( ! empty( $cook_time ) && intval( $cook_time ) > 0 ) : ?>
 				<div class="meta-item" data-cook-time="<?php echo esc_attr( $cook_time ); ?>">
-					<span class="meta-value"><?php echo omb_format_time( $cook_time ); ?></span>
+					<span class="meta-value"><?php echo esc_html( omb_format_time( $cook_time ) ); ?></span>
 					<span class="meta-label"><?php esc_html_e( 'Cook Time', 'one-more-bite-wp' ); ?></span>
 				</div>
 			<?php endif; ?>
