@@ -8,7 +8,7 @@
  * Author:            WordPress Telex
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       recipe-block-wp
+ * Text Domain:       one-more-bite
  *
  * @package RecipeBlock
  */
@@ -24,15 +24,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @see https://developer.wordpress.org/reference/functions/register_block_type/
  */
-function recipe_block_recipe_block_block_init() {
+function onemorebite_block_init() {
 	register_block_type( __DIR__ . '/build/' );
 }
-add_action( 'init', 'recipe_block_recipe_block_block_init' );
+add_action( 'init', 'onemorebite_block_init' );
 
 /**
  * Enqueue frontend scripts for recipe functionality
  */
-function recipe_block_enqueue_frontend_assets() {
+function onemorebite_enqueue_frontend_assets() {
 	if ( has_block( 'telex/block-recipe-block' ) ) {
 		wp_enqueue_script(
 			'recipe-block-frontend',
@@ -42,20 +42,20 @@ function recipe_block_enqueue_frontend_assets() {
 			true
 		);
 		
-		wp_localize_script( 'recipe-block-frontend', 'recipeBlockData', array(
+		wp_localize_script( 'recipe-block-frontend', 'onemorebiteData', array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-			'nonce' => wp_create_nonce( 'recipe_block_nonce' ),
+			'nonce' => wp_create_nonce( 'onemorebite_nonce' ),
 			'userId' => get_current_user_id(),
 		));
 	}
 }
-add_action( 'wp_enqueue_scripts', 'recipe_block_enqueue_frontend_assets' );
+add_action( 'wp_enqueue_scripts', 'onemorebite_enqueue_frontend_assets' );
 
 /**
  * Handle AJAX requests for recipe functionality
  */
-function recipe_block_handle_ajax() {
-	check_ajax_referer( 'recipe_block_nonce', 'nonce' );
+function onemorebite_handle_ajax() {
+	check_ajax_referer( 'onemorebite_nonce', 'nonce' );
 	
 	$action = sanitize_text_field( $_POST['recipe_action'] ?? '' );
 	
@@ -73,8 +73,8 @@ function recipe_block_handle_ajax() {
 			wp_die( 'Invalid action' );
 	}
 }
-add_action( 'wp_ajax_recipe_block_action', 'recipe_block_handle_ajax' );
-add_action( 'wp_ajax_nopriv_recipe_block_action', 'recipe_block_handle_ajax' );
+add_action( 'wp_ajax_onemorebite_ajax_action', 'onemorebite_handle_ajax' );
+add_action( 'wp_ajax_nopriv_onemorebite_ajax_action', 'onemorebite_handle_ajax' );
 
 /**
  * Save recipe to user favorites

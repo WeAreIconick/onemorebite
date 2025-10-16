@@ -150,26 +150,26 @@ $has_footer = $has_dietary;
 			<?php if ( ! empty( $prep_time ) && intval( $prep_time ) > 0 ) : ?>
 				<div class="meta-item" data-prep-time="<?php echo esc_attr( $prep_time ); ?>">
 					<span class="meta-value"><?php echo esc_html( omb_format_time( $prep_time ) ); ?></span>
-					<span class="meta-label"><?php esc_html_e( 'Prep Time', 'one-more-bite-wp' ); ?></span>
+					<span class="meta-label"><?php esc_html_e( 'Prep Time', 'one-more-bite' ); ?></span>
 				</div>
 			<?php endif; ?>
 			
 			<?php if ( ! empty( $cook_time ) && intval( $cook_time ) > 0 ) : ?>
 				<div class="meta-item" data-cook-time="<?php echo esc_attr( $cook_time ); ?>">
 					<span class="meta-value"><?php echo esc_html( omb_format_time( $cook_time ) ); ?></span>
-					<span class="meta-label"><?php esc_html_e( 'Cook Time', 'one-more-bite-wp' ); ?></span>
+					<span class="meta-label"><?php esc_html_e( 'Cook Time', 'one-more-bite' ); ?></span>
 				</div>
 			<?php endif; ?>
 			
 			<div class="meta-item">
 				<span class="meta-value servings-value"><?php echo esc_html( $servings ); ?></span>
-				<span class="meta-label"><?php esc_html_e( 'Servings', 'one-more-bite-wp' ); ?></span>
+				<span class="meta-label"><?php esc_html_e( 'Servings', 'one-more-bite' ); ?></span>
 			</div>
 			
 			<?php if ( ! empty( $difficulty ) ) : ?>
 				<div class="meta-item">
 					<span class="meta-value"><?php echo esc_html( ucfirst( $difficulty ) ); ?></span>
-					<span class="meta-label"><?php esc_html_e( 'Difficulty', 'one-more-bite-wp' ); ?></span>
+					<span class="meta-label"><?php esc_html_e( 'Difficulty', 'one-more-bite' ); ?></span>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -177,7 +177,7 @@ $has_footer = $has_dietary;
 		<!-- Recipe Actions -->
 		<div class="recipe-actions">
 			<div class="recipe-scaling">
-				<label for="recipe-scale"><?php esc_html_e( 'Scale Recipe:', 'one-more-bite-wp' ); ?></label>
+				<label for="recipe-scale"><?php esc_html_e( 'Scale Recipe:', 'one-more-bite' ); ?></label>
 				<select id="recipe-scale">
 					<option value="0.5">½x</option>
 					<option value="1" selected>1x</option>
@@ -188,7 +188,7 @@ $has_footer = $has_dietary;
 			
 			<div class="recipe-tools">
 				<?php if ( $show_print ) : ?>
-					<button class="print-btn">🖨️ <?php esc_html_e( 'Print', 'one-more-bite-wp' ); ?></button>
+					<button class="print-btn">🖨️ <?php esc_html_e( 'Print', 'one-more-bite' ); ?></button>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -198,7 +198,7 @@ $has_footer = $has_dietary;
 			<!-- Ingredients -->
 			<?php if ( ! empty( $ingredients ) ) : ?>
 				<div class="ingredients-section">
-					<h3><?php esc_html_e( 'Ingredients', 'one-more-bite-wp' ); ?></h3>
+					<h3><?php esc_html_e( 'Ingredients', 'one-more-bite' ); ?></h3>
 					<div class="ingredients-list">
 						<?php foreach ( $ingredients as $index => $ingredient ) : ?>
 							<?php if ( is_array( $ingredient ) && ! empty( $ingredient['name'] ) ) : ?>
@@ -228,7 +228,7 @@ $has_footer = $has_dietary;
 			<!-- Instructions -->
 			<?php if ( ! empty( $instructions ) ) : ?>
 				<div class="instructions-section">
-					<h3><?php esc_html_e( 'Instructions', 'one-more-bite-wp' ); ?></h3>
+					<h3><?php esc_html_e( 'Instructions', 'one-more-bite' ); ?></h3>
 					<ol class="instructions-list">
 						<?php foreach ( $instructions as $index => $instruction ) : ?>
 							<?php if ( is_array( $instruction ) && ! empty( $instruction['step'] ) ) : ?>
@@ -249,54 +249,54 @@ $has_footer = $has_dietary;
 		<!-- Nutritional Information -->
 		<?php if ( $show_nutrition && $has_nutrition_info ) : ?>
 			<div class="nutrition-info">
-				<h3><?php esc_html_e( 'Nutritional Information', 'one-more-bite-wp' ); ?> <em>(<?php esc_html_e( 'per serving', 'one-more-bite-wp' ); ?>)</em></h3>
+				<h3><?php esc_html_e( 'Nutritional Information', 'one-more-bite' ); ?> <em>(<?php esc_html_e( 'per serving', 'one-more-bite' ); ?>)</em></h3>
 				<div class="nutrition-grid">
 					<?php if ( isset( $nutritional_info['calories'] ) && $nutritional_info['calories'] !== '' && $nutritional_info['calories'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['calories'] ); ?>"><?php echo esc_html( $nutritional_info['calories'] ); ?></span>
-							<span class="nutrition-label"><?php esc_html_e( 'Calories', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Calories', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 					
 					<?php if ( isset( $nutritional_info['protein'] ) && $nutritional_info['protein'] !== '' && $nutritional_info['protein'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['protein'] ); ?>"><?php echo esc_html( $nutritional_info['protein'] ); ?>g</span>
-							<span class="nutrition-label"><?php esc_html_e( 'Protein', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Protein', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 					
 					<?php if ( isset( $nutritional_info['carbs'] ) && $nutritional_info['carbs'] !== '' && $nutritional_info['carbs'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['carbs'] ); ?>"><?php echo esc_html( $nutritional_info['carbs'] ); ?>g</span>
-							<span class="nutrition-label"><?php esc_html_e( 'Carbohydrates', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Carbohydrates', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 					
 					<?php if ( isset( $nutritional_info['fat'] ) && $nutritional_info['fat'] !== '' && $nutritional_info['fat'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['fat'] ); ?>"><?php echo esc_html( $nutritional_info['fat'] ); ?>g</span>
-							<span class="nutrition-label"><?php esc_html_e( 'Fat', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Fat', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 					
 					<?php if ( isset( $nutritional_info['fiber'] ) && $nutritional_info['fiber'] !== '' && $nutritional_info['fiber'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['fiber'] ); ?>"><?php echo esc_html( $nutritional_info['fiber'] ); ?>g</span>
-							<span class="nutrition-label"><?php esc_html_e( 'Fiber', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Fiber', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 					
 					<?php if ( isset( $nutritional_info['sugar'] ) && $nutritional_info['sugar'] !== '' && $nutritional_info['sugar'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['sugar'] ); ?>"><?php echo esc_html( $nutritional_info['sugar'] ); ?>g</span>
-							<span class="nutrition-label"><?php esc_html_e( 'Sugar', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Sugar', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 					
 					<?php if ( isset( $nutritional_info['sodium'] ) && $nutritional_info['sodium'] !== '' && $nutritional_info['sodium'] > 0 ) : ?>
 						<div class="nutrition-item">
 							<span class="nutrition-value" data-original-value="<?php echo esc_attr( $nutritional_info['sodium'] ); ?>"><?php echo esc_html( $nutritional_info['sodium'] ); ?>mg</span>
-							<span class="nutrition-label"><?php esc_html_e( 'Sodium', 'one-more-bite-wp' ); ?></span>
+							<span class="nutrition-label"><?php esc_html_e( 'Sodium', 'one-more-bite' ); ?></span>
 						</div>
 					<?php endif; ?>
 				</div>

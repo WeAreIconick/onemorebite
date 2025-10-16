@@ -153,7 +153,7 @@
       "full"
     ]
   },
-  "textdomain": "one-more-bite-wp",
+    "textdomain": "one-more-bite",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",

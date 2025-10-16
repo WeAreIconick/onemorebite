@@ -137,89 +137,89 @@ export default function Edit({ attributes, setAttributes }) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={__('Recipe Settings', 'one-more-bite-wp')} initialOpen={true}>
+				<PanelBody title={__('Recipe Settings', 'one-more-bite')} initialOpen={true}>
 					<TextControl
-						label={__('Prep Time (minutes)', 'one-more-bite-wp')}
+						label={__('Prep Time (minutes)', 'one-more-bite')}
 						value={prepTime}
 						onChange={(value) => setAttributes({ prepTime: value })}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Cook Time (minutes)', 'one-more-bite-wp')}
+						label={__('Cook Time (minutes)', 'one-more-bite')}
 						value={cookTime}
 						onChange={(value) => setAttributes({ cookTime: value })}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Servings', 'one-more-bite-wp')}
+						label={__('Servings', 'one-more-bite')}
 						value={servings}
 						onChange={(value) => setAttributes({ servings: value })}
 						type="number"
 					/>
 
 					<SelectControl
-						label={__('Difficulty', 'one-more-bite-wp')}
+						label={__('Difficulty', 'one-more-bite')}
 						value={difficulty}
 						options={[
-							{ label: __('Easy', 'one-more-bite-wp'), value: 'easy' },
-							{ label: __('Medium', 'one-more-bite-wp'), value: 'medium' },
-							{ label: __('Hard', 'one-more-bite-wp'), value: 'hard' }
+							{ label: __('Easy', 'one-more-bite'), value: 'easy' },
+							{ label: __('Medium', 'one-more-bite'), value: 'medium' },
+							{ label: __('Hard', 'one-more-bite'), value: 'hard' }
 						]}
 						onChange={(value) => setAttributes({ difficulty: value })}
 					/>
 				</PanelBody>
 
-				<PanelBody title={__('Nutritional Information', 'one-more-bite-wp')} initialOpen={false}>
+				<PanelBody title={__('Nutritional Information', 'one-more-bite')} initialOpen={false}>
 					<p style={{ fontSize: '0.875rem', color: '#666', marginBottom: '1rem' }}>
-						{__('Enter custom values for all nutritional information. All fields are optional.', 'one-more-bite-wp')}
+						{__('Enter custom values for all nutritional information. All fields are optional.', 'one-more-bite')}
 					</p>
 					
 					<TextControl
-						label={__('Calories (per serving)', 'one-more-bite-wp')}
+						label={__('Calories (per serving)', 'one-more-bite')}
 						value={nutritionalInfo.calories || ''}
 						onChange={(value) => updateNutritionalInfo('calories', value ? parseInt(value) || 0 : '')}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Protein (grams per serving)', 'one-more-bite-wp')}
+						label={__('Protein (grams per serving)', 'one-more-bite')}
 						value={nutritionalInfo.protein || ''}
 						onChange={(value) => updateNutritionalInfo('protein', value ? parseInt(value) || 0 : '')}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Carbohydrates (grams per serving)', 'one-more-bite-wp')}
+						label={__('Carbohydrates (grams per serving)', 'one-more-bite')}
 						value={nutritionalInfo.carbs || ''}
 						onChange={(value) => updateNutritionalInfo('carbs', value ? parseInt(value) || 0 : '')}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Fat (grams per serving)', 'one-more-bite-wp')}
+						label={__('Fat (grams per serving)', 'one-more-bite')}
 						value={nutritionalInfo.fat || ''}
 						onChange={(value) => updateNutritionalInfo('fat', value ? parseInt(value) || 0 : '')}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Fiber (grams per serving)', 'one-more-bite-wp')}
+						label={__('Fiber (grams per serving)', 'one-more-bite')}
 						value={nutritionalInfo.fiber || ''}
 						onChange={(value) => updateNutritionalInfo('fiber', value ? parseInt(value) || 0 : '')}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Sugar (grams per serving)', 'one-more-bite-wp')}
+						label={__('Sugar (grams per serving)', 'one-more-bite')}
 						value={nutritionalInfo.sugar || ''}
 						onChange={(value) => updateNutritionalInfo('sugar', value ? parseInt(value) || 0 : '')}
 						type="number"
 					/>
 
 					<TextControl
-						label={__('Sodium (mg per serving)', 'one-more-bite-wp')}
+						label={__('Sodium (mg per serving)', 'one-more-bite')}
 						value={nutritionalInfo.sodium || ''}
 						onChange={(value) => updateNutritionalInfo('sodium', value ? parseInt(value) || 0 : '')}
 						type="number"
@@ -231,57 +231,57 @@ export default function Edit({ attributes, setAttributes }) {
 							onClick={() => setAttributes({ nutritionalInfo: {} })}
 							style={{ marginTop: '1rem' }}
 						>
-							{__('Clear All Values', 'one-more-bite-wp')}
+							{__('Clear All Values', 'one-more-bite')}
 						</Button>
 					)}
 				</PanelBody>
 
-				<PanelBody title={__('Dietary Restrictions', 'one-more-bite-wp')}>
+				<PanelBody title={__('Dietary Restrictions', 'one-more-bite')}>
 					{['vegetarian', 'vegan', 'gluten-free', 'dairy-free', 'keto', 'low-carb'].map(diet => (
 						<CheckboxControl
 							key={diet}
-							label={__(diet.charAt(0).toUpperCase() + diet.slice(1).replace('-', ' '), 'one-more-bite-wp')}
+							label={__(diet.charAt(0).toUpperCase() + diet.slice(1).replace('-', ' '), 'one-more-bite')}
 							checked={dietaryRestrictions.includes(diet)}
 							onChange={(checked) => toggleDietaryRestriction(diet, checked)}
 						/>
 					))}
 				</PanelBody>
 
-				<PanelBody title={__('Display Options', 'one-more-bite-wp')}>
+				<PanelBody title={__('Display Options', 'one-more-bite')}>
 					<ToggleControl
-						label={__('Show Nutrition Info', 'one-more-bite-wp')}
+						label={__('Show Nutrition Info', 'one-more-bite')}
 						checked={showNutrition}
 						onChange={(value) => setAttributes({ showNutrition: value })}
 					/>
 					<ToggleControl
-						label={__('Show Print Button', 'one-more-bite-wp')}
+						label={__('Show Print Button', 'one-more-bite')}
 						checked={showPrint}
 						onChange={(value) => setAttributes({ showPrint: value })}
 					/>
 				</PanelBody>
 
-				<PanelBody title={__('SEO & Rich Snippets', 'one-more-bite-wp')} initialOpen={false}>
-					<p>{__('This recipe includes Google Recipe structured data for enhanced search visibility and rich snippets in search results.', 'one-more-bite-wp')}</p>
+				<PanelBody title={__('SEO & Rich Snippets', 'one-more-bite')} initialOpen={false}>
+					<p>{__('This recipe includes Google Recipe structured data for enhanced search visibility and rich snippets in search results.', 'one-more-bite')}</p>
 					<div className="schema-items">
-						<span className="schema-tag">✓ {__('Recipe Name', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Description', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Ingredients List', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Instructions', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Prep/Cook Time', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Servings', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Nutrition Info', 'one-more-bite-wp')}</span>
-						<span className="schema-tag">✓ {__('Dietary Restrictions', 'one-more-bite-wp')}</span>
-						{recipeImage?.url && <span className="schema-tag">✓ {__('Recipe Image', 'one-more-bite-wp')}</span>}
+						<span className="schema-tag">✓ {__('Recipe Name', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Description', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Ingredients List', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Instructions', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Prep/Cook Time', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Servings', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Nutrition Info', 'one-more-bite')}</span>
+						<span className="schema-tag">✓ {__('Dietary Restrictions', 'one-more-bite')}</span>
+						{recipeImage?.url && <span className="schema-tag">✓ {__('Recipe Image', 'one-more-bite')}</span>}
 					</div>
 					<p style={{ fontSize: '0.875rem', color: '#666', marginTop: '1rem' }}>
-						{__('Structured data is automatically generated when you publish this recipe, helping it appear in Google\'s recipe search results with ratings, cook time, and images.', 'one-more-bite-wp')}
+						{__('Structured data is automatically generated when you publish this recipe, helping it appear in Google\'s recipe search results with ratings, cook time, and images.', 'one-more-bite')}
 					</p>
 				</PanelBody>
 
-				<PanelBody title={__('Powered by Telex', 'one-more-bite-wp')} initialOpen={false}>
-					<p>{__('Telex is basically the J.A.R.V.I.S of WordPress development - an AI that builds blocks so you don\'t have to.', 'one-more-bite-wp')}</p>
+				<PanelBody title={__('Powered by Telex', 'one-more-bite')} initialOpen={false}>
+					<p>{__('Telex is basically the J.A.R.V.I.S of WordPress development - an AI that builds blocks so you don\'t have to.', 'one-more-bite')}</p>
 					<ExternalLink href="https://telex.automattic.ai">
-						{__('Learn more about Telex', 'one-more-bite-wp')}
+						{__('Learn more about Telex', 'one-more-bite')}
 					</ExternalLink>
 				</PanelBody>
 			</InspectorControls>
@@ -296,7 +296,7 @@ export default function Edit({ attributes, setAttributes }) {
 							render={({ open }) => (
 								<ToolbarButton
 									icon={media}
-									label={__('Add Recipe Image', 'one-more-bite-wp')}
+									label={__('Add Recipe Image', 'one-more-bite')}
 									onClick={open}
 								/>
 							)}
@@ -311,15 +311,15 @@ export default function Edit({ attributes, setAttributes }) {
 						{/* Recipe Header */}
 						<div className="recipe-header">
 							<TextControl
-								placeholder={__('Enter recipe name...', 'one-more-bite-wp')}
+								placeholder={__('Enter recipe name...', 'one-more-bite')}
 								value={recipeName}
 								onChange={(value) => setAttributes({ recipeName: value })}
 								className="recipe-name-input"
 							/>
 							
 							<TextareaControl
-								label={__('Recipe Description', 'one-more-bite-wp')}
-								placeholder={__('Brief description of your recipe...', 'one-more-bite-wp')}
+								label={__('Recipe Description', 'one-more-bite')}
+								placeholder={__('Brief description of your recipe...', 'one-more-bite')}
 								value={description}
 								onChange={(value) => setAttributes({ description: value })}
 								rows={3}
@@ -340,13 +340,13 @@ export default function Edit({ attributes, setAttributes }) {
 						<div className="recipe-meta">
 							<div className="recipe-times">
 								<div>
-									<strong>{__('Prep:', 'one-more-bite-wp')}</strong> {prepTime || '0'} {__('min', 'one-more-bite-wp')}
+									<strong>{__('Prep:', 'one-more-bite')}</strong> {prepTime || '0'} {__('min', 'one-more-bite')}
 								</div>
 								<div>
-									<strong>{__('Cook:', 'one-more-bite-wp')}</strong> {cookTime || '0'} {__('min', 'one-more-bite-wp')}
+									<strong>{__('Cook:', 'one-more-bite')}</strong> {cookTime || '0'} {__('min', 'one-more-bite')}
 								</div>
 								<div>
-									<strong>{__('Servings:', 'one-more-bite-wp')}</strong> {servings}
+									<strong>{__('Servings:', 'one-more-bite')}</strong> {servings}
 								</div>
 							</div>
 						</div>
@@ -354,14 +354,14 @@ export default function Edit({ attributes, setAttributes }) {
 						{/* Ingredients Section */}
 						<div className="recipe-section">
 							<h3>
-								{__('Ingredients', 'one-more-bite-wp')}
+								{__('Ingredients', 'one-more-bite')}
 								<Button 
 									variant="secondary" 
 									onClick={addIngredient}
 									icon={plus}
 									size="small"
 								>
-									{__('Add', 'one-more-bite-wp')}
+									{__('Add', 'one-more-bite')}
 								</Button>
 							</h3>
 							
@@ -372,14 +372,14 @@ export default function Edit({ attributes, setAttributes }) {
 										className="ingredient-item"
 									>
 										<TextControl
-											placeholder={__('Ingredient name', 'one-more-bite-wp')}
+											placeholder={__('Ingredient name', 'one-more-bite')}
 											value={ingredient.name || ''}
 											onChange={(value) => updateIngredient(index, 'name', value)}
 											className="ingredient-name"
 										/>
 										
 										<TextControl
-											placeholder={__('Amount', 'one-more-bite-wp')}
+											placeholder={__('Amount', 'one-more-bite')}
 											value={ingredient.amount || ''}
 											onChange={(value) => updateIngredient(index, 'amount', value)}
 											type="text"
@@ -389,13 +389,13 @@ export default function Edit({ attributes, setAttributes }) {
 										<SelectControl
 											value={ingredient.unit || 'cup'}
 											options={[
-												{ label: __('cups', 'one-more-bite-wp'), value: 'cup' },
-												{ label: __('tbsp', 'one-more-bite-wp'), value: 'tbsp' },
-												{ label: __('tsp', 'one-more-bite-wp'), value: 'tsp' },
-												{ label: __('oz', 'one-more-bite-wp'), value: 'oz' },
-												{ label: __('lb', 'one-more-bite-wp'), value: 'lb' },
-												{ label: __('g', 'one-more-bite-wp'), value: 'g' },
-												{ label: __('kg', 'one-more-bite-wp'), value: 'kg' }
+												{ label: __('cups', 'one-more-bite'), value: 'cup' },
+												{ label: __('tbsp', 'one-more-bite'), value: 'tbsp' },
+												{ label: __('tsp', 'one-more-bite'), value: 'tsp' },
+												{ label: __('oz', 'one-more-bite'), value: 'oz' },
+												{ label: __('lb', 'one-more-bite'), value: 'lb' },
+												{ label: __('g', 'one-more-bite'), value: 'g' },
+												{ label: __('kg', 'one-more-bite'), value: 'kg' }
 											]}
 											onChange={(value) => updateIngredient(index, 'unit', value)}
 											className="ingredient-unit"
@@ -415,14 +415,14 @@ export default function Edit({ attributes, setAttributes }) {
 						{/* Instructions Section */}
 						<div className="recipe-section">
 							<h3>
-								{__('Instructions', 'one-more-bite-wp')}
+								{__('Instructions', 'one-more-bite')}
 								<Button 
 									variant="secondary" 
 									onClick={addInstruction}
 									icon={plus}
 									size="small"
 								>
-									{__('Add', 'one-more-bite-wp')}
+									{__('Add', 'one-more-bite')}
 								</Button>
 							</h3>
 							
@@ -437,7 +437,7 @@ export default function Edit({ attributes, setAttributes }) {
 										<div className="instruction-content">
 											<RichText
 												tagName="div"
-												placeholder={__('Enter instruction step...', 'one-more-bite-wp')}
+												placeholder={__('Enter instruction step...', 'one-more-bite')}
 												value={instruction.step || ''}
 												onChange={(value) => updateInstruction(index, 'step', value)}
 												className="instruction-text"
@@ -459,28 +459,28 @@ export default function Edit({ attributes, setAttributes }) {
 						{/* Nutritional Information Preview */}
 						{showNutrition && Object.keys(nutritionalInfo).some(key => nutritionalInfo[key]) && (
 							<div className="nutrition-preview">
-								<h3>{__('Nutritional Information', 'one-more-bite-wp')} <em>({__('per serving', 'one-more-bite-wp')})</em></h3>
+								<h3>{__('Nutritional Information', 'one-more-bite')} <em>({__('per serving', 'one-more-bite')})</em></h3>
 								<div className="nutrition-grid">
 									{nutritionalInfo.calories && (
-										<div><strong>{__('Calories:', 'one-more-bite-wp')}</strong> {nutritionalInfo.calories}</div>
+										<div><strong>{__('Calories:', 'one-more-bite')}</strong> {nutritionalInfo.calories}</div>
 									)}
 									{nutritionalInfo.protein && (
-										<div><strong>{__('Protein:', 'one-more-bite-wp')}</strong> {nutritionalInfo.protein}g</div>
+										<div><strong>{__('Protein:', 'one-more-bite')}</strong> {nutritionalInfo.protein}g</div>
 									)}
 									{nutritionalInfo.carbs && (
-										<div><strong>{__('Carbs:', 'one-more-bite-wp')}</strong> {nutritionalInfo.carbs}g</div>
+										<div><strong>{__('Carbs:', 'one-more-bite')}</strong> {nutritionalInfo.carbs}g</div>
 									)}
 									{nutritionalInfo.fat && (
-										<div><strong>{__('Fat:', 'one-more-bite-wp')}</strong> {nutritionalInfo.fat}g</div>
+										<div><strong>{__('Fat:', 'one-more-bite')}</strong> {nutritionalInfo.fat}g</div>
 									)}
 									{nutritionalInfo.fiber && (
-										<div><strong>{__('Fiber:', 'one-more-bite-wp')}</strong> {nutritionalInfo.fiber}g</div>
+										<div><strong>{__('Fiber:', 'one-more-bite')}</strong> {nutritionalInfo.fiber}g</div>
 									)}
 									{nutritionalInfo.sugar && (
-										<div><strong>{__('Sugar:', 'one-more-bite-wp')}</strong> {nutritionalInfo.sugar}g</div>
+										<div><strong>{__('Sugar:', 'one-more-bite')}</strong> {nutritionalInfo.sugar}g</div>
 									)}
 									{nutritionalInfo.sodium && (
-										<div><strong>{__('Sodium:', 'one-more-bite-wp')}</strong> {nutritionalInfo.sodium}mg</div>
+										<div><strong>{__('Sodium:', 'one-more-bite')}</strong> {nutritionalInfo.sodium}mg</div>
 									)}
 								</div>
 							</div>
